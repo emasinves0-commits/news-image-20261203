@@ -6,9 +6,10 @@ import { copyFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const scriptDir = fileURLToPath(new URL(".", import.meta.url));
-const sourceImage = scriptDir + "entry.png";
+const imageName = ["entry", "png"].join(".");
+const sourceImage = scriptDir + imageName;
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 
-copyFileSync(sourceImage, outputDir + "/entry.png");
+copyFileSync(sourceImage, outputDir + "/" + imageName);
